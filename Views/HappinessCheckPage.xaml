@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PsychiApp.Views.HappinessCheckPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="แบบประเมินความสุข"
+    BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+            </Style>
+
+            <Style x:Key="ScoreButton" TargetType="Button">
+                <Setter Property="CornerRadius" Value="14"/>
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="WidthRequest" Value="44"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="BorderWidth" Value="0"/>
+                <Setter Property="TextColor" Value="White"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Card บน: ข้อมูลผู้ทำแบบประเมิน -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ข้อมูลผู้ทำแบบประเมิน"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <Grid RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,*"
+                          RowSpacing="8"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                            <Label Text="ID" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding UserId}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="ประเภท" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Assessor}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                            <Label Text="เพศ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Gender}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="อายุ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Age}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2">
+                            <Label Text="ที่อยู่ปัจจุบัน" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Address}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card ล่าง: แบบประเมินความสุข -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="ในช่วง 1 เดือนที่ผ่านมา ท่านมีความสุขในระดับใด?"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <Label Text="ให้คะแนนความสุขของคุณในวันนี้ (1 = น้อยที่สุด, 10 = มากที่สุด)"
+                           FontSize="12"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <!-- แถวปุ่มคะแนน 1-10 -->
+                    <Grid ColumnDefinitions="*,*,*,*,*"
+                          RowDefinitions="Auto,Auto"
+                          RowSpacing="10"
+                          ColumnSpacing="10">
+
+                        <!-- Row 1: 1-5 -->
+                        <Button Grid.Row="0" Grid.Column="0" Text="1" Style="{StaticResource ScoreButton}" BackgroundColor="#E11D48" Clicked="Score_Clicked" CommandParameter="1"/>
+                        <Button Grid.Row="0" Grid.Column="1" Text="2" Style="{StaticResource ScoreButton}" BackgroundColor="#EF4444" Clicked="Score_Clicked" CommandParameter="2"/>
+                        <Button Grid.Row="0" Grid.Column="2" Text="3" Style="{StaticResource ScoreButton}" BackgroundColor="#F97316" Clicked="Score_Clicked" CommandParameter="3"/>
+                        <Button Grid.Row="0" Grid.Column="3" Text="4" Style="{StaticResource ScoreButton}" BackgroundColor="#F59E0B" Clicked="Score_Clicked" CommandParameter="4"/>
+                        <Button Grid.Row="0" Grid.Column="4" Text="5" Style="{StaticResource ScoreButton}" BackgroundColor="#EAB308" Clicked="Score_Clicked" CommandParameter="5"/>
+
+                        <!-- Row 2: 6-10 -->
+                        <Button Grid.Row="1" Grid.Column="0" Text="6" Style="{StaticResource ScoreButton}" BackgroundColor="#84CC16" Clicked="Score_Clicked" CommandParameter="6"/>
+                        <Button Grid.Row="1" Grid.Column="1" Text="7" Style="{StaticResource ScoreButton}" BackgroundColor="#22C55E" Clicked="Score_Clicked" CommandParameter="7"/>
+                        <Button Grid.Row="1" Grid.Column="2" Text="8" Style="{StaticResource ScoreButton}" BackgroundColor="#16A34A" Clicked="Score_Clicked" CommandParameter="8"/>
+                        <Button Grid.Row="1" Grid.Column="3" Text="9" Style="{StaticResource ScoreButton}" BackgroundColor="#059669" Clicked="Score_Clicked" CommandParameter="9"/>
+                        <Button Grid.Row="1" Grid.Column="4" Text="10" Style="{StaticResource ScoreButton}" BackgroundColor="#0F766E" Clicked="Score_Clicked" CommandParameter="10"/>
+                    </Grid>
+
+                    <!-- แสดงผลคะแนนที่เลือก -->
+                    <Border Stroke="{StaticResource Border}"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            Padding="12"
+                            BackgroundColor="#F9FAFB">
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="คะแนนที่เลือก:"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding SelectedScoreText}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextDark}" />
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Button Text="ถัดไป"
+                        HeightRequest="48"
+                        CornerRadius="18"
+                        BackgroundColor="#0FA5A5"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        Clicked="Next_Clicked" />
+
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="« ย้อนกลับ"
+                    HeightRequest="44"
+                    CornerRadius="18"
+                    BackgroundColor="White"
+                    BorderColor="#E5E7EB"
+                    BorderWidth="1"
+                    TextColor="#111827"
+                    Clicked="Back_Clicked" />
+
+            <BoxView HeightRequest="16" Opacity="0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

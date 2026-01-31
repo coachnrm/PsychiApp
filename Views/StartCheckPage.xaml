@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PsychiApp.Views.StartCheckPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="เริ่มตรวจสุขภาพจิต"
+    BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Primary">#0FA5A5</Color>
+            <Color x:Key="Danger">#EF476F</Color>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HasShadow" Value="False" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="BorderColor" Value="{StaticResource Border}" />
+            </Style>
+
+            <Style x:Key="FieldBorder" TargetType="Border">
+                <Setter Property="Stroke" Value="{StaticResource Border}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="BackgroundColor" Value="White" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="12" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="10" />
+            </Style>
+
+            <Style x:Key="FieldLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+            </Style>
+
+            <Style x:Key="SectionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextDark}" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="4">
+            <Label Text="1.กรอกข้อมูล-ลงทะเบียน"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#2563EB"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="กรุณากรอกข้อมูลให้ครบถ้วนสมบูรณ์"
+                   FontSize="12"
+                   TextColor="{StaticResource TextMuted}"
+                   HorizontalTextAlignment="Center" />
+
+            <Label Text="STEP 1/8"
+                   FontSize="12"
+                   TextColor="{StaticResource TextMuted}"
+                   Margin="0,10,0,0" />
+        </VerticalStackLayout>
+
+        <!-- Content -->
+        <ScrollView Grid.Row="1">
+            <!-- container grid that we will switch between 2 columns or 2 rows (in code-behind) -->
+            <Grid x:Name="ContentGrid"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+
+                <!-- Left card -->
+                <Frame x:Name="LeftCard" Grid.Column="0" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label Text="1.ข้อมูลทั่วไป(ประเมินตนเอง)" Style="{StaticResource SectionTitle}" />
+
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <Label Text="Your ID :" TextColor="{StaticResource TextMuted}" FontSize="12" />
+                            <Label x:Name="IdLabel"
+                                   Text="{Binding YourId}"
+                                   TextColor="#DB2777"
+                                   FontAttributes="Bold"
+                                   FontSize="12" />
+
+                            <Button Text="ยกเลิก ID นี้"
+                                    FontSize="12"
+                                    Padding="10,6"
+                                    BackgroundColor="#EF4444"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    Clicked="CancelId_Clicked" />
+                        </HorizontalStackLayout>
+
+                        <!-- Age -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="อายุ *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBorder}">
+                                <Picker Title="--เลือก--"
+                                        ItemsSource="{Binding AgeOptions}"
+                                        SelectedItem="{Binding SelectedAge}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Gender -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="เพศ *" Style="{StaticResource FieldLabel}" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                                <Border Grid.Column="0" Style="{StaticResource FieldBorder}">
+                                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                                        <RadioButton GroupName="gender"
+                                                     IsChecked="{Binding IsMale}"
+                                                     CheckedChanged="Gender_CheckedChanged" />
+                                        <Label Text="ชาย" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+
+                                <Border Grid.Column="1" Style="{StaticResource FieldBorder}">
+                                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                                        <RadioButton GroupName="gender"
+                                                     IsChecked="{Binding IsFemale}"
+                                                     CheckedChanged="Gender_CheckedChanged" />
+                                        <Label Text="หญิง" TextColor="{StaticResource TextDark}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+
+                            </Grid>
+                        </VerticalStackLayout>
+
+                        <!-- Assessor Type -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="ประเภทผู้ประเมิน *" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBorder}">
+                                <Picker Title="--เลือก--"
+                                        ItemsSource="{Binding AssessorOptions}"
+                                        SelectedItem="{Binding SelectedAssessor}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Address -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="ที่อยู่ปัจจุบัน" Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource FieldBorder}">
+                                <Editor AutoSize="TextChanges"
+                                        Placeholder="พิมพ์ที่อยู่..."
+                                        Text="{Binding Address}" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Province / District / Subdistrict -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="จังหวัด *" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource FieldBorder}">
+                                    <Picker Title="เลือกจังหวัด"
+                                            ItemsSource="{Binding ProvinceOptions}"
+                                            SelectedItem="{Binding SelectedProvince}"
+                                            SelectedIndexChanged="Province_Changed" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="อำเภอ *" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource FieldBorder}">
+                                    <Picker Title="เลือกอำเภอ"
+                                            ItemsSource="{Binding DistrictOptions}"
+                                            SelectedItem="{Binding SelectedDistrict}"
+                                            SelectedIndexChanged="District_Changed" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="2" Spacing="6">
+                                <Label Text="ตำบล *" Style="{StaticResource FieldLabel}" />
+                                <Border Style="{StaticResource FieldBorder}">
+                                    <Picker Title="เลือกตำบล"
+                                            ItemsSource="{Binding SubdistrictOptions}"
+                                            SelectedItem="{Binding SelectedSubdistrict}" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Label x:Name="LeftError"
+                               Text=""
+                               TextColor="#DC2626"
+                               FontSize="12"
+                               IsVisible="False" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Right card -->
+                <Frame x:Name="RightCard"
+                   Grid.Column="1"
+                   Style="{StaticResource CardFrame}"
+                   HorizontalOptions="FillAndExpand"
+                   VerticalOptions="FillAndExpand">
+
+                    <VerticalStackLayout Spacing="12"
+                         HorizontalOptions="FillAndExpand"
+                         VerticalOptions="FillAndExpand">
+
+                        <Label Text="2.ข้อมูลปัจจัย"
+                        Style="{StaticResource SectionTitle}" />
+
+                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                            <CheckBox IsChecked="True" IsEnabled="False" />
+                            <Label Text="เลือกได้มากกว่า 1 ข้อ"
+                             FontSize="12"
+                             TextColor="{StaticResource TextMuted}" />
+                        </HorizontalStackLayout>
+
+                        <CollectionView x:Name="FactorList"
+                          ItemsSource="{Binding FactorOptions}"
+                          SelectionMode="None"
+                          HorizontalOptions="FillAndExpand"
+                          VerticalOptions="FillAndExpand"
+                          Margin="0">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <!-- Row container -->
+                                    <Grid ColumnDefinitions="32,*"
+                                      Padding="0,6"
+                                      ColumnSpacing="8"
+                                      HorizontalOptions="FillAndExpand"
+                                      VerticalOptions="Center"> 
+
+                                        <!-- Checkbox -->
+                                        <CheckBox Grid.Column="0"
+                                          IsChecked="{Binding IsSelected}"
+                                          VerticalOptions="Center"
+                                          HorizontalOptions="Start" />
+
+                                        <!-- Text -->
+                                        <Label Grid.Column="1"
+                                       Text="{Binding Title}"
+                                       FontSize="13"
+                                       LineBreakMode="WordWrap"
+                                       TextColor="{StaticResource TextDark}"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="FillAndExpand" />
+
+                                    </Grid>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+
+                        <Label x:Name="RightError"
+                       Text=""
+                       TextColor="#DC2626"
+                       FontSize="12"
+                       IsVisible="False" />
+
+                    </VerticalStackLayout>
+                </Frame>
+
+
+
+            </Grid>
+        </ScrollView>
+
+        <!-- Footer Buttons -->
+        <VerticalStackLayout Grid.Row="2" Spacing="10">
+            <Button Text="❤ เริ่มตรวจเช็คสุขภาพใจ"
+                    BackgroundColor="{StaticResource Danger}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="18"
+                    HeightRequest="52"
+                    Clicked="StartCheck_Clicked" />
+
+            <Button Text="« ย้อนกลับ"
+                    BackgroundColor="White"
+                    TextColor="{StaticResource TextDark}"
+                    BorderColor="{StaticResource Border}"
+                    BorderWidth="1"
+                    CornerRadius="18"
+                    HeightRequest="44"
+                    Clicked="Back_Clicked" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

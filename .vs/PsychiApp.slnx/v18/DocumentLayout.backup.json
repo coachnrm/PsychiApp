@@ -1,0 +1,207 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\resiliencecheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\resiliencecheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\startcheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\startcheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\happinesscheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\happinesscheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\resiliencecheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\resiliencecheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\happinesscheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\happinesscheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\startcheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\startcheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:appshell.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\burnoutcheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\burnoutcheckpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\views\\burnoutcheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:views\\burnoutcheckpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:mainpage.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|c:\\users\\lenovo\\desktop\\psychiapp\\mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1E853C8C-49AD-3901-A7B0-ED27B536B84C}|PsychiApp.csproj|solutionrelative:mainpage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ResilienceCheckPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\ResilienceCheckPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\ResilienceCheckPage.xaml.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\ResilienceCheckPage.xaml.cs",
+              "RelativeToolTip": "Views\\ResilienceCheckPage.xaml.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAAwEIAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T13:53:44.375Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HappinessCheckPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\HappinessCheckPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\HappinessCheckPage.xaml.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\HappinessCheckPage.xaml.cs",
+              "RelativeToolTip": "Views\\HappinessCheckPage.xaml.cs",
+              "ViewState": "AgIAAFAAAAAAAAAAAAAUwGQAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T13:29:36.562Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StartCheckPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\StartCheckPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\StartCheckPage.xaml.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\StartCheckPage.xaml.cs",
+              "RelativeToolTip": "Views\\StartCheckPage.xaml.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAmwJkAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T12:44:06.882Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ResilienceCheckPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\ResilienceCheckPage.xaml",
+              "RelativeDocumentMoniker": "Views\\ResilienceCheckPage.xaml",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\ResilienceCheckPage.xaml",
+              "RelativeToolTip": "Views\\ResilienceCheckPage.xaml",
+              "ViewState": "AgIAANwAAAAAAAAAAAAAwOoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-31T13:53:25.738Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HappinessCheckPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\HappinessCheckPage.xaml",
+              "RelativeDocumentMoniker": "Views\\HappinessCheckPage.xaml",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\HappinessCheckPage.xaml",
+              "RelativeToolTip": "Views\\HappinessCheckPage.xaml",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAjwIkAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-31T13:29:07.052Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "StartCheckPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\StartCheckPage.xaml",
+              "RelativeDocumentMoniker": "Views\\StartCheckPage.xaml",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\StartCheckPage.xaml",
+              "RelativeToolTip": "Views\\StartCheckPage.xaml",
+              "ViewState": "AgIAABABAAAAAAAAAAAjwBkBAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-31T12:43:10.826Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AppShell.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\AppShell.xaml.cs",
+              "RelativeDocumentMoniker": "AppShell.xaml.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\AppShell.xaml.cs",
+              "RelativeToolTip": "AppShell.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T13:27:20.645Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BurnoutCheckPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\BurnoutCheckPage.xaml.cs",
+              "RelativeDocumentMoniker": "Views\\BurnoutCheckPage.xaml.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\BurnoutCheckPage.xaml.cs",
+              "RelativeToolTip": "Views\\BurnoutCheckPage.xaml.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAIwJ8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T14:14:53.188Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BurnoutCheckPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\BurnoutCheckPage.xaml",
+              "RelativeDocumentMoniker": "Views\\BurnoutCheckPage.xaml",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\Views\\BurnoutCheckPage.xaml",
+              "RelativeToolTip": "Views\\BurnoutCheckPage.xaml",
+              "ViewState": "AgIAANgAAAAAAAAAAADwv/cAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-31T14:13:51.859Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MainPage.xaml",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\MainPage.xaml",
+              "RelativeDocumentMoniker": "MainPage.xaml",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\MainPage.xaml",
+              "RelativeToolTip": "MainPage.xaml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFsAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-01-31T12:50:42.81Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "MainPage.xaml.cs",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\MainPage.xaml.cs",
+              "RelativeDocumentMoniker": "MainPage.xaml.cs",
+              "ToolTip": "C:\\Users\\Lenovo\\Desktop\\PsychiApp\\MainPage.xaml.cs",
+              "RelativeToolTip": "MainPage.xaml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T12:51:22.841Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

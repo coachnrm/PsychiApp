@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PsychiApp.MainPage"
+             BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Colors -->
+            <Color x:Key="Primary">#0FA5A5</Color>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+
+            <!-- Reusable styles -->
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="Padding" Value="14"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="#E5E7EB"/>
+            </Style>
+
+            <Style x:Key="IconCircle" TargetType="Border">
+                <Setter Property="Stroke" Value="#E5E7EB"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="10"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="16">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label
+                    Text="Mental Health&#10;Check In"
+                    FontSize="34"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource TextDark}"
+                    LineHeight="1.05" />
+
+                <!-- Notification icon (simple) -->
+                <Border Grid.Column="1"
+                        Stroke="#E5E7EB"
+                        StrokeThickness="1"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="10"
+                        VerticalOptions="Start">
+                    <Label Text="🔔" FontSize="18"/>
+                </Border>
+            </Grid>
+
+            <!-- Search -->
+            <Border Stroke="#E5E7EB"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="12">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" VerticalOptions="Center">
+                    <Label Text="🔎" FontSize="18" TextColor="{StaticResource TextMuted}" />
+                    <Entry Grid.Column="1"
+                           Placeholder="Search ..."
+                           BackgroundColor="Transparent"
+                           TextColor="{StaticResource TextDark}"
+                           PlaceholderColor="{StaticResource TextMuted}"
+                           ClearButtonVisibility="WhileEditing" />
+                </Grid>
+            </Border>
+
+            <!-- Quick actions -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="14">
+
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="StartCheck_Tapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Border Style="{StaticResource IconCircle}">
+                        <Label Text="🩺" FontSize="20" TextColor="{StaticResource Primary}" />
+                    </Border>
+
+                    <Label Text="เริ่มตรวจ&#10;สุขภาพจิต"
+                       FontSize="12"
+                       TextColor="{StaticResource TextDark}"
+                       HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="8" HorizontalOptions="Center">
+                    <Border Style="{StaticResource IconCircle}">
+                        <Label Text="💊" FontSize="20" TextColor="{StaticResource Primary}" />
+                    </Border>
+                    <Label Text="ความรู้&#10;สุขภาพจิต"
+                           FontSize="12"
+                           TextColor="{StaticResource TextDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2" Spacing="8" HorizontalOptions="Center">
+                    <Border Style="{StaticResource IconCircle}">
+                        <Label Text="🏥" FontSize="20" TextColor="{StaticResource Primary}" />
+                    </Border>
+                    <Label Text="เกี่ยวกับ&#10;MHCI"
+                           FontSize="12"
+                           TextColor="{StaticResource TextDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3" Spacing="8" HorizontalOptions="Center">
+                    <Border Style="{StaticResource IconCircle}">
+                        <Label Text="🚑" FontSize="20" TextColor="{StaticResource Primary}" />
+                    </Border>
+                    <Label Text="วิธีใช้งาน"
+                           FontSize="12"
+                           TextColor="{StaticResource TextDark}"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- Hero card -->
+            <Frame Style="{StaticResource CardFrame}" BackgroundColor="#EAF6F6" BorderColor="Transparent">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="การจัดการความเครียด"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextDark}"/>
+
+                        <Button Text="Learn more"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                CornerRadius="16"
+                                Padding="16,10"
+                                HorizontalOptions="Start"/>
+                    </VerticalStackLayout>
+
+                    <Image Grid.Column="1"
+                           Source="doctor.png"
+                           HeightRequest="120"
+                           WidthRequest="120"
+                           Aspect="AspectFit"
+                           HorizontalOptions="End"
+                           VerticalOptions="End"/>
+                </Grid>
+            </Frame>
+
+            <!-- Section header -->
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="*ข่าวสารอัพเดตเกี่ยวกับสุขภาพจิต"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextDark}"/>
+
+                <Label Grid.Column="1"
+                       Text="See all"
+                       FontSize="13"
+                       TextColor="{StaticResource Primary}"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- News list -->
+            <CollectionView ItemsSource="{Binding Articles}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,12">
+                            <Grid ColumnDefinitions="70,*,Auto" ColumnSpacing="12">
+
+                                <Frame CornerRadius="12" HasShadow="False" Padding="0" HeightRequest="64" WidthRequest="64">
+                                    <Image Source="{Binding Thumbnail}"
+                                           Aspect="AspectFill"
+                                           HeightRequest="64"
+                                           WidthRequest="64"/>
+                                </Frame>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                    <Label Text="{Binding Title}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="{StaticResource TextDark}"
+                                           LineBreakMode="TailTruncation"
+                                           MaxLines="2"/>
+                                    <Label Text="{Binding Meta}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource TextMuted}"/>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2" Text="🔖" FontSize="18" VerticalOptions="Start"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- bottom padding so last item doesn't hide behind tab bar -->
+            <BoxView HeightRequest="24" Opacity="0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

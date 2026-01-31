@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PsychiApp.Views.BurnoutCheckPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="แบบประเมินภาวะเหนื่อยล้าหมดไฟ (Burnout)"
+    BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+            <Color x:Key="PrimaryPink">#EF476F</Color>
+            <Color x:Key="PrimaryBlue">#2563EB</Color>
+
+            <!-- option colors -->
+            <Color x:Key="OptGreen">#16A34A</Color>
+            <Color x:Key="OptBlue">#2563EB</Color>
+            <Color x:Key="OptYellow">#F59E0B</Color>
+            <Color x:Key="OptRed">#DC2626</Color>
+
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+            </Style>
+
+            <Style x:Key="SubQuestionTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+
+            <!-- pill option base -->
+            <Style x:Key="PillOptionButton" TargetType="Button">
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Padding" Value="12,0"/>
+                <Setter Property="BorderWidth" Value="1"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+
+            <Style x:Key="BackButton" TargetType="Button">
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="CornerRadius" Value="18"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+                <Setter Property="BorderWidth" Value="1"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="2.แบบประเมินภาวะเหนื่อยล้าหมดไฟ (Burnout)"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryBlue}"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="STEP 3/8"
+                       FontSize="12"
+                       TextColor="{StaticResource TextMuted}"
+                       Margin="0,6,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- Card บน: ข้อมูลผู้ทำแบบประเมิน -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ผู้ประเมินตนเอง"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <Grid RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,*"
+                          RowSpacing="8"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                            <Label Text="ID" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding UserId}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="ประเภท" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Assessor}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                            <Label Text="เพศ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Gender}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="อายุ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Age}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2">
+                            <Label Text="ที่อยู่ปัจจุบัน" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Address}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card ล่าง: แบบประเมิน Burnout -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="ท่านเคยมีความรู้สึกเช่นนี้กับการทำงานของท่านหรือไม่?"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <Label Text="โดยเลือกคำตอบที่ตรงกับความรู้สึกของท่านมากที่สุด"
+                           FontSize="12"
+                           TextColor="{StaticResource TextMuted}" />
+
+                    <!-- Q1 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1) ท่านรู้สึกขาดแรงใจ/ความกระตือรือร้น" Style="{StaticResource SubQuestionTitle}" />
+                        <Grid x:Name="B1Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="แทบไม่มี"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptGreen}"
+                                    Clicked="B1_Clicked" CommandParameter="1"/>
+
+                            <Button Grid.Column="1" Text="เป็นบางครั้ง"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptBlue}"
+                                    Clicked="B1_Clicked" CommandParameter="2"/>
+
+                            <Button Grid.Column="2" Text="บ่อยครั้ง"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptYellow}"
+                                    Clicked="B1_Clicked" CommandParameter="3"/>
+
+                            <Button Grid.Column="3" Text="เป็นประจำ"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptRed}"
+                                    Clicked="B1_Clicked" CommandParameter="4"/>
+                        </Grid>
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="คำตอบที่เลือก:" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding B1Text}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Q2 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="2) ท่านรู้สึกไม่อยากสนใจคนรอบข้าง" Style="{StaticResource SubQuestionTitle}" />
+                        <Grid x:Name="B2Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="แทบไม่มี"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptGreen}"
+                                    Clicked="B2_Clicked" CommandParameter="1"/>
+
+                            <Button Grid.Column="1" Text="เป็นบางครั้ง"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptBlue}"
+                                    Clicked="B2_Clicked" CommandParameter="2"/>
+
+                            <Button Grid.Column="2" Text="บ่อยครั้ง"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptYellow}"
+                                    Clicked="B2_Clicked" CommandParameter="3"/>
+
+                            <Button Grid.Column="3" Text="เป็นประจำ"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptRed}"
+                                    Clicked="B2_Clicked" CommandParameter="4"/>
+                        </Grid>
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="คำตอบที่เลือก:" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding B2Text}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Q3 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="3) ท่านรู้สึกไม่ประสบความสำเร็จเท่าที่ควร" Style="{StaticResource SubQuestionTitle}" />
+                        <Grid x:Name="B3Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" Text="แทบไม่มี"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptGreen}"
+                                    Clicked="B3_Clicked" CommandParameter="1"/>
+
+                            <Button Grid.Column="1" Text="เป็นบางครั้ง"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptBlue}"
+                                    Clicked="B3_Clicked" CommandParameter="2"/>
+
+                            <Button Grid.Column="2" Text="บ่อยครั้ง"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptYellow}"
+                                    Clicked="B3_Clicked" CommandParameter="3"/>
+
+                            <Button Grid.Column="3" Text="เป็นประจำ"
+                                    Style="{StaticResource PillOptionButton}"
+                                    BorderColor="{StaticResource OptRed}"
+                                    Clicked="B3_Clicked" CommandParameter="4"/>
+                        </Grid>
+
+                        <HorizontalStackLayout Spacing="8">
+                            <Label Text="คำตอบที่เลือก:" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding B3Text}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="BurnoutError"
+                           Text=""
+                           TextColor="#DC2626"
+                           FontSize="12"
+                           IsVisible="False" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="ถัดไป »"
+                    HeightRequest="48"
+                    CornerRadius="18"
+                    BackgroundColor="{StaticResource PrimaryPink}"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="Next_Clicked" />
+
+            <Button Text="« ย้อนกลับ"
+                    Style="{StaticResource BackButton}"
+                    Clicked="Back_Clicked" />
+
+            <BoxView HeightRequest="16" Opacity="0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
