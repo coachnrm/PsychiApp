@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="PsychiApp" mvid="e1a309774e244b859f00cbc4309f8f43">
+<api type="debug" assembly-name="PsychiApp" mvid="73540527ae0c47bcbf28b2cbde6f0d2f">
   <java-to-managed>
     <entry java-name="crc64d849b077c1c9d79e/MainActivity" managed-name="PsychiApp.MainActivity, PsychiApp" managed-type-token-id="33554442" />
     <entry java-name="crc64d849b077c1c9d79e/MainApplication" managed-name="PsychiApp.MainApplication, PsychiApp" managed-type-token-id="33554443" />

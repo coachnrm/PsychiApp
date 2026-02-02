@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using PsychiApp.Stores;
+using PsychiApp.Views;
 using Syncfusion.Maui.Core.Hosting;
 
 namespace PsychiApp
@@ -16,6 +18,10 @@ namespace PsychiApp
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+            builder.Services.AddSingleton<MentalHealthSurveyStore>();
+            builder.Services.AddTransient<PsychiApp.Views.HappinessCheckPage>();
+            builder.Services.AddTransient<Suicide8QPage>();
+            builder.Services.AddTransient<MentalHealthResultPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

@@ -1,3 +1,4 @@
+using PsychiApp.Stores;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -12,16 +13,23 @@ namespace PsychiApp.Views;
 public partial class ResilienceCheckPage : ContentPage
 {
     public ResilienceVm Vm { get; } = new();
+    private readonly MentalHealthSurveyStore _store;
 
-    public ResilienceCheckPage()
+    public ResilienceCheckPage(MentalHealthSurveyStore store)
     {
         InitializeComponent();
         BindingContext = Vm;
+        _store = store;
 
         // ? ตั้งค่าสีปุ่มวงกลม 1-10 ให้เป็นน้ำเงินอ่อน -> น้ำเงินเข้ม
         ApplyBlueScale(Q1Grid);
         ApplyBlueScale(Q2Grid);
         ApplyBlueScale(Q3Grid);
+
+        // ? ถ้าย้อนกลับมาหน้านี้ ให้โหลดค่าที่เคยตอบไว้
+        if (_store.Rq1 is not null) { Vm.Q1 = _store.Rq1; HighlightRow(Q1Grid, _store.Rq1.Value); }
+        if (_store.Rq2 is not null) { Vm.Q2 = _store.Rq2; HighlightRow(Q2Grid, _store.Rq2.Value); }
+        if (_store.Rq3 is not null) { Vm.Q3 = _store.Rq3; HighlightRow(Q3Grid, _store.Rq3.Value); }
     }
 
     public string UserId { set => Vm.UserId = Uri.UnescapeDataString(value ?? ""); }
@@ -35,14 +43,43 @@ public partial class ResilienceCheckPage : ContentPage
     private void Q2_Clicked(object sender, EventArgs e) => PickScore(sender, 2, Q2Grid);
     private void Q3_Clicked(object sender, EventArgs e) => PickScore(sender, 3, Q3Grid);
 
+    //private void PickScore(object sender, int qNo, Grid grid)
+    //{
+    //    if (sender is not Button btn) return;
+    //    if (!int.TryParse(btn.CommandParameter?.ToString(), out var score)) return;
+
+    //    if (qNo == 1) Vm.Q1 = score;
+    //    if (qNo == 2) Vm.Q2 = score;
+    //    if (qNo == 3) Vm.Q3 = score;
+
+    //    HighlightRow(grid, score);
+    //    RqError.IsVisible = false;
+    //}
+
     private void PickScore(object sender, int qNo, Grid grid)
     {
         if (sender is not Button btn) return;
         if (!int.TryParse(btn.CommandParameter?.ToString(), out var score)) return;
 
-        if (qNo == 1) Vm.Q1 = score;
-        if (qNo == 2) Vm.Q2 = score;
-        if (qNo == 3) Vm.Q3 = score;
+        if (qNo == 1)
+        {
+            Vm.Q1 = score;
+            _store.Rq1 = score;
+        }
+        if (qNo == 2)
+        {
+            Vm.Q2 = score;
+            _store.Rq2 = score;
+        }
+        if (qNo == 3)
+        {
+            Vm.Q3 = score;
+            _store.Rq3 = score;
+        }
+
+        // ? update total ใน store แบบ realtime ได้เลย (optional)
+        if (_store.Rq1 is not null && _store.Rq2 is not null && _store.Rq3 is not null)
+            _store.ResilienceScore = _store.Rq1.Value + _store.Rq2.Value + _store.Rq3.Value;
 
         HighlightRow(grid, score);
         RqError.IsVisible = false;
@@ -56,6 +93,12 @@ public partial class ResilienceCheckPage : ContentPage
             RqError.IsVisible = true;
             return;
         }
+
+        // ? final save ลง store (ชัวร์สุด)
+        _store.Rq1 = Vm.Q1;
+        _store.Rq2 = Vm.Q2;
+        _store.Rq3 = Vm.Q3;
+        _store.ResilienceScore = Vm.Q1.Value + Vm.Q2.Value + Vm.Q3.Value;
 
         // ? ส่งต่อข้อมูล + คะแนน happiness ไปหน้า RQ
         var route =

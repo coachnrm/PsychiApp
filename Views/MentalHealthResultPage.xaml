@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PsychiApp.Views.MentalHealthResultPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ผลตรวจสุขภาพใจ"
+    BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+
+            <Color x:Key="HeaderBlue">#2563EB</Color>
+            <Color x:Key="PrimaryPink">#EF476F</Color>
+
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+            </Style>
+
+            <Style x:Key="Chip" TargetType="Border">
+                <Setter Property="Stroke" Value="{StaticResource Border}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="999"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="10,6"/>
+                <Setter Property="BackgroundColor" Value="#F9FAFB"/>
+            </Style>
+
+            <Style x:Key="CardTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+
+            <Style x:Key="BigScore" TargetType="Label">
+                <Setter Property="FontSize" Value="36"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+
+            <Style x:Key="Muted" TargetType="Label">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextColor" Value="{StaticResource TextMuted}"/>
+            </Style>
+
+            <Style x:Key="BackButton" TargetType="Button">
+                <Setter Property="HeightRequest" Value="44"/>
+                <Setter Property="CornerRadius" Value="18"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+                <Setter Property="BorderWidth" Value="1"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="ผลตรวจสุขภาพใจ"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource HeaderBlue}"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="สรุปผลคะแนนจากแบบประเมินทั้งหมด"
+                       FontSize="12"
+                       TextColor="{StaticResource TextMuted}"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Card 1: ผู้ประเมินตัวเอง -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ผู้ประเมินตัวเอง" Style="{StaticResource CardTitle}" />
+
+                    <Grid RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,*"
+                          RowSpacing="8"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                            <Label Text="ID" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding UserId}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="ประเภท" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding Assessor}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                            <Label Text="เพศ" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding Gender}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="อายุ" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding Age}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2">
+                            <Label Text="ที่อยู่ปัจจุบัน" Style="{StaticResource Muted}" />
+                            <Label Text="{Binding Address}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ✅ Grid รวม card คะแนน (2 คอลัมน์) -->
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="12"
+                  ColumnSpacing="12">
+
+                <!-- Card 2: Happiness -->
+                <Frame Grid.Row="0" Grid.Column="0" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนประเมินความสุข" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding HappinessScoreText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding HappinessHint}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 3: RQ total -->
+                <Frame Grid.Row="0" Grid.Column="1" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนรวมแบบประเมินพลังใจ (RQ)" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding RqTotalText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding RqHint}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 4: Burnout total -->
+                <Frame Grid.Row="1" Grid.Column="0" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนรวมภาวะเหนื่อยล้าหมดไฟ (Burnout)" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding BurnoutTotalText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding BurnoutHint}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 5: Stress total -->
+                <Frame Grid.Row="1" Grid.Column="1" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนรวมแบบประเมินความเครียด (ST-5)" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding StressTotalText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding StressHint}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 6: 2Q -->
+                <Frame Grid.Row="2" Grid.Column="0" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนรวมคัดกรองซึมเศร้า 2 คำถาม (2Q+)" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding TwoQScoreText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding TwoQHint}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 7: 9Q -->
+                <Frame Grid.Row="2" Grid.Column="1" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนรวมคัดกรองซึมเศร้า 9 คำถาม (9Q)" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding NineQTotalText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding NineQHint}" Style="{StaticResource Muted}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Card 8: 8Q -->
+                <Frame Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="คะแนนรวมแบบประเมินฆ่าตัวตาย (8Q)" Style="{StaticResource CardTitle}" />
+                        <Label Text="{Binding EightQTotalText}" Style="{StaticResource BigScore}" />
+                        <Border Style="{StaticResource Chip}">
+                            <Label Text="{Binding EightQHint}" Style="{StaticResource Muted}" />
+                        </Border>
+
+                        <!-- (optional) แสดงสรุปคำตอบสั้นๆ -->
+                        <Label Text="{Binding EightQSummary}" FontSize="12" TextColor="{StaticResource TextMuted}" LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <Button Text="« ย้อนกลับ"
+                    Style="{StaticResource BackButton}"
+                    Clicked="Back_Clicked" />
+
+            <BoxView HeightRequest="16" Opacity="0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

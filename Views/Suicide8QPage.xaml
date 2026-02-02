@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PsychiApp.Views.Suicide8QPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="แบบประเมินการฆ่าตัวตาย (8Q)"
+    BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+
+            <Color x:Key="Blue">#2563EB</Color>
+            <Color x:Key="Red">#EF4444</Color>
+
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+            </Style>
+
+            <Style x:Key="ChoiceBtnBase" TargetType="Button">
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="Padding" Value="12,0"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderWidth" Value="1"/>
+            </Style>
+
+            <Style x:Key="BlueOutlineBtn" TargetType="Button" BasedOn="{StaticResource ChoiceBtnBase}">
+                <Setter Property="BorderColor" Value="{StaticResource Blue}"/>
+                <Setter Property="TextColor" Value="{StaticResource Blue}"/>
+            </Style>
+
+            <Style x:Key="RedOutlineBtn" TargetType="Button" BasedOn="{StaticResource ChoiceBtnBase}">
+                <Setter Property="BorderColor" Value="{StaticResource Red}"/>
+                <Setter Property="TextColor" Value="{StaticResource Red}"/>
+            </Style>
+
+            <Style x:Key="QuestionLabel" TargetType="Label">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+                <Setter Property="LineBreakMode" Value="WordWrap"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="6.แบบประเมินการฆ่าตัวตายด้วย 8 คำถาม (8Q)"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#2563EB"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="STEP 7/8"
+                       FontSize="12"
+                       TextColor="{StaticResource TextMuted}"
+                       Margin="0,6,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- Card บน: ข้อมูลผู้ทำแบบประเมิน -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ผู้ประเมินตนเอง"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <Grid RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,*"
+                          RowSpacing="8"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                            <Label Text="ID" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding UserId}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="ประเภท" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Assessor}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                            <Label Text="เพศ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Gender}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="อายุ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Age}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2">
+                            <Label Text="ที่อยู่ปัจจุบัน" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Address}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card ล่าง: 8Q -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="เลือกคำตอบที่ตรงกับความรู้สึกของท่านมากที่สุด"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <!-- Q1 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="1) ในเดือนที่ผ่านมา รวมทั้งวันนี้ คืออยากตายหรือคิดว่าตายไปจะดีกว่า"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q1No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q1_No_Clicked"/>
+                            <Button x:Name="Q1Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q1_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q2 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="2) ตั้งแต่เดือนก่อน จนถึงวันนี้ อยากทำร้ายตัวเองหรือทำให้ตัวเองบาดเจ็บ"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q2No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q2_No_Clicked"/>
+                            <Button x:Name="Q2Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q2_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q3 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="3) ตั้งแต่เดือนก่อน จนถึงวันนี้ คิดเกี่ยวกับฆ่าตัวตาย"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q3No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q3_No_Clicked"/>
+                            <Button x:Name="Q3Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q3_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q4 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="4) ตั้งแต่เดือนก่อน จนถึงวันนี้ มีแผนการที่จะฆ่าตัวตาย"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q4No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q4_No_Clicked"/>
+                            <Button x:Name="Q4Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q4_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q5 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="5) ตั้งแต่เดือนก่อน จนถึงวันนี้ ได้เตรียมการที่จะทำร้ายตัวเองหรือเตรียมการจะฆ่าตัวตาย โดยตั้งใจว่าจะให้ตายจริงๆ"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q5No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q5_No_Clicked"/>
+                            <Button x:Name="Q5Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q5_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q6 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="6) ตั้งแต่เดือนก่อน จนถึงวันนี้ ได้ทำให้ตนเองบาดเจ็บแต่ไม่ตั้งใจที่ทำให้เสียชีวิต"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q6No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q6_No_Clicked"/>
+                            <Button x:Name="Q6Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q6_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q7 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="7) ตั้งแต่เดือนก่อน จนถึงวันนี้ ได้พยายามฆ่าตัวตาย โดยคาดหวังตั้งใจที่จะให้ตาย"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q7No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q7_No_Clicked"/>
+                            <Button x:Name="Q7Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q7_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Q8 -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="6">
+                        <Label Grid.Column="0"
+                               Text="8) ตลอดชีวิตที่ผ่านมาท่านเคยพยายามฆ่าตัวตาย"
+                               Style="{StaticResource QuestionLabel}" />
+                        <Grid Grid.Column="1" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" VerticalOptions="Start">
+                            <Button x:Name="Q8No"  Text="ไม่ใช่" Style="{StaticResource BlueOutlineBtn}" Clicked="Q8_No_Clicked"/>
+                            <Button x:Name="Q8Yes" Grid.Column="1" Text="ใช่"   Style="{StaticResource RedOutlineBtn}"  Clicked="Q8_Yes_Clicked"/>
+                        </Grid>
+                    </Grid>
+
+                    <Label x:Name="EightQError"
+                           Text=""
+                           TextColor="#DC2626"
+                           FontSize="12"
+                           IsVisible="False" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="ถัดไป »"
+                    HeightRequest="48"
+                    CornerRadius="18"
+                    BackgroundColor="#EF476F"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="Next_Clicked" />
+
+            <Button Text="« ย้อนกลับ"
+                    HeightRequest="44"
+                    CornerRadius="18"
+                    BackgroundColor="White"
+                    BorderColor="#E5E7EB"
+                    BorderWidth="1"
+                    TextColor="#111827"
+                    Clicked="Back_Clicked" />
+
+            <BoxView HeightRequest="16" Opacity="0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+

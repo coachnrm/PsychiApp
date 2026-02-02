@@ -1,3 +1,4 @@
+using PsychiApp.Stores;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -15,16 +16,36 @@ namespace PsychiApp.Views;
 public partial class BurnoutCheckPage : ContentPage
 {
     public BurnoutVm Vm { get; } = new();
+    private readonly MentalHealthSurveyStore _store;
 
-    public BurnoutCheckPage()
+    public BurnoutCheckPage(MentalHealthSurveyStore store)
     {
         InitializeComponent();
         BindingContext = Vm;
+        _store = store;
 
         // ตั้งค่าเริ่มต้นให้ปุ่มเป็นแบบ "ยังไม่เลือก"
         ResetRow(B1Grid);
         ResetRow(B2Grid);
         ResetRow(B3Grid);
+
+        // ? ถ้าย้อนกลับมาหน้านี้ ให้โหลดค่าที่เคยตอบไว้
+        if (_store.B1 is not null) { Vm.B1 = _store.B1; HighlightByScore(B1Grid, _store.B1.Value); }
+        if (_store.B2 is not null) { Vm.B2 = _store.B2; HighlightByScore(B2Grid, _store.B2.Value); }
+        if (_store.B3 is not null) { Vm.B3 = _store.B3; HighlightByScore(B3Grid, _store.B3.Value); }
+    }
+
+    // ? ใช้ตอน restore highlight จาก store
+    private void HighlightByScore(Grid rowGrid, int score)
+    {
+        foreach (var child in rowGrid.Children)
+        {
+            if (child is Button b && int.TryParse(b.CommandParameter?.ToString(), out var s) && s == score)
+            {
+                HighlightSelected(rowGrid, b);
+                break;
+            }
+        }
     }
 
     public string UserId { set => Vm.UserId = Uri.UnescapeDataString(value ?? ""); }
@@ -93,11 +114,22 @@ public partial class BurnoutCheckPage : ContentPage
             return;
         }
 
-        // TODO: ส่ง API หรือไป Step ถัดไป (STEP 4/8)
-        // ตัวอย่างส่งต่อไปหน้า Step ต่อไป:
-        // await Shell.Current.GoToAsync(nameof(NextStepPage), new Dictionary<string, object> { ... });
+        // ? final save ลง store (ชัวร์สุด)
+        _store.B1 = Vm.B1;
+        _store.B2 = Vm.B2;
+        _store.B3 = Vm.B3;
+        _store.BurnoutScore = Vm.B1.Value + Vm.B2.Value + Vm.B3.Value;
 
-        await DisplayAlert("Burnout", $"คำตอบ: {Vm.B1},{Vm.B2},{Vm.B3}", "OK");
+        // ? ส่งต่อข้อมูล + คะแนน happiness ไปหน้า RQ
+        var route =
+            $"{nameof(StressCheckPage)}" +
+            $"?id={Uri.EscapeDataString(Vm.UserId ?? "")}" +
+            $"&assessor={Uri.EscapeDataString(Vm.Assessor ?? "")}" +
+            $"&gender={Uri.EscapeDataString(Vm.Gender ?? "")}" +
+            $"&age={Uri.EscapeDataString(Vm.Age ?? "")}" +
+            $"&address={Uri.EscapeDataString(Vm.Address ?? "")}";
+
+        await Shell.Current.GoToAsync(route);
     }
 
     private async void Back_Clicked(object sender, EventArgs e)

@@ -98,6 +98,26 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
+[C:/Users/Lenovo/Desktop/PsychiApp/Views/MentalHealthResultPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.MentalHealthResultPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\MentalHealthResultPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\MentalHealthResultPage.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Lenovo/Desktop/PsychiApp/Views/NineQPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.NineQPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\NineQPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\NineQPage.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
 [C:/Users/Lenovo/Desktop/PsychiApp/Views/ResilienceCheckPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.ResilienceCheckPage.xaml
@@ -113,6 +133,36 @@ build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.StartCheckPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Views\StartCheckPage.xaml
 build_metadata.AdditionalFiles.RelativePath = Views\StartCheckPage.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Lenovo/Desktop/PsychiApp/Views/StressCheckPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.StressCheckPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\StressCheckPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\StressCheckPage.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Lenovo/Desktop/PsychiApp/Views/Suicide8QPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.Suicide8QPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\Suicide8QPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\Suicide8QPage.xaml
+build_metadata.AdditionalFiles.Inflator = Runtime
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Users/Lenovo/Desktop/PsychiApp/Views/TwoQPlusPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PsychiApp.Views.TwoQPlusPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\TwoQPlusPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\TwoQPlusPage.xaml
 build_metadata.AdditionalFiles.Inflator = Runtime
 build_metadata.AdditionalFiles.NoWarn = 
 build_metadata.AdditionalFiles.EnableDiagnostics = 

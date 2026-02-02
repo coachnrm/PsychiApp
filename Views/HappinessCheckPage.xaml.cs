@@ -1,3 +1,4 @@
+using PsychiApp.Stores;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -11,11 +12,20 @@ namespace PsychiApp.Views;
 public partial class HappinessCheckPage : ContentPage
 {
     public HappinessCheckVm Vm { get; } = new();
+    private readonly MentalHealthSurveyStore _store;
 
-    public HappinessCheckPage()
+    public HappinessCheckPage(MentalHealthSurveyStore store)
     {
         InitializeComponent();
         BindingContext = Vm;
+        _store = store;
+
+        // ถ้าย้อนกลับมาหน้านี้ ให้แสดงค่าที่เคยเลือกไว้
+        if (_store.HappinessScore is not null)
+        {
+            Vm.SelectedScore = _store.HappinessScore;
+            HighlightSelectedScore(_store.HappinessScore.Value);
+        }
     }
 
     // QueryProperties -> bind เข้า VM
@@ -49,6 +59,9 @@ public partial class HappinessCheckPage : ContentPage
         if (sender is Button btn && int.TryParse(btn.CommandParameter?.ToString(), out var score))
         {
             Vm.SelectedScore = score;
+
+            // ? เก็บคะแนนลง Store ทันที
+            _store.HappinessScore = score;
 
             // ? highlight ปุ่มที่เลือก (เพิ่มขอบ/เงาแบบง่าย)
             HighlightSelectedScore(score);
@@ -145,3 +158,6 @@ public class HappinessCheckVm : INotifyPropertyChanged
 
     public string SelectedScoreText => SelectedScore is null ? "-" : SelectedScore.Value.ToString();
 }
+
+
+

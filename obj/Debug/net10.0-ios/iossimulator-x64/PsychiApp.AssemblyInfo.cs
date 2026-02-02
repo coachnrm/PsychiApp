@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PsychiApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+d0d9d14c628934cdf5968a6b1b11e3a25b2f0254")]
 [assembly: System.Reflection.AssemblyProductAttribute("PsychiApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PsychiApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

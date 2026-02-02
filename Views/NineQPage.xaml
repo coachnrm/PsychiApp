@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="PsychiApp.Views.NineQPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="แบบคัดกรองโรคซึมเศร้า 9 คำถาม (9Q)"
+    BackgroundColor="#F6F7F9">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="TextDark">#111827</Color>
+            <Color x:Key="TextMuted">#6B7280</Color>
+            <Color x:Key="Border">#E5E7EB</Color>
+
+            <Color x:Key="Green">#16A34A</Color>
+            <Color x:Key="Blue">#2563EB</Color>
+            <Color x:Key="Yellow">#F59E0B</Color>
+            <Color x:Key="Red">#DC2626</Color>
+
+            <Style x:Key="CardFrame" TargetType="Frame">
+                <Setter Property="CornerRadius" Value="16"/>
+                <Setter Property="HasShadow" Value="False"/>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="BackgroundColor" Value="White"/>
+                <Setter Property="BorderColor" Value="{StaticResource Border}"/>
+            </Style>
+
+            <Style x:Key="OptionBtn" TargetType="Button">
+                <Setter Property="CornerRadius" Value="10"/>
+                <Setter Property="HeightRequest" Value="40"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="Padding" Value="8,6"/>
+                <Setter Property="BorderWidth" Value="2"/>
+                <Setter Property="BackgroundColor" Value="Transparent"/>
+            </Style>
+
+            <Style x:Key="QTitle" TargetType="Label">
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="TextColor" Value="{StaticResource TextDark}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <!-- Header -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="5.แบบคัดกรองโรคซึมเศร้าด้วย 9 คำถาม (9Q)"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#2563EB"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="STEP 6/8"
+                       FontSize="12"
+                       TextColor="{StaticResource TextMuted}"
+                       Margin="0,6,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- Card บน: ข้อมูลผู้ทำแบบประเมิน -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ผู้ประเมินตนเอง"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <Grid RowDefinitions="Auto,Auto,Auto"
+                          ColumnDefinitions="*,*"
+                          RowSpacing="8"
+                          ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                            <Label Text="ID" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding UserId}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="ประเภท" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Assessor}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                            <Label Text="เพศ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Gender}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="อายุ" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Age}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource TextDark}" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="2">
+                            <Label Text="ที่อยู่ปัจจุบัน" FontSize="12" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding Address}" FontSize="13" TextColor="{StaticResource TextDark}" LineBreakMode="WordWrap" />
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Card ล่าง: 9Q -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="ในช่วง 2 สัปดาห์ที่ผ่านมารวมทั้งวันนี้ ท่านมีอาการเหล่านี้บ่อยแค่ไหน"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}" />
+
+                    <!-- Legend -->
+                    <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                        <Label Text="ไม่มีเลย" FontSize="11" TextColor="{StaticResource Green}" HorizontalTextAlignment="Center"/>
+                        <Label Grid.Column="1" Text="เป็นบางวัน (1-7 วัน)" FontSize="11" TextColor="{StaticResource Blue}" HorizontalTextAlignment="Center"/>
+                        <Label Grid.Column="2" Text="เป็นบ่อย (>7 วัน)" FontSize="11" TextColor="{StaticResource Yellow}" HorizontalTextAlignment="Center"/>
+                        <Label Grid.Column="3" Text="เป็นทุกวัน" FontSize="11" TextColor="{StaticResource Red}" HorizontalTextAlignment="Center"/>
+                    </Grid>
+
+                    <!-- Q1 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.1 เบื่อ ไม่สนใจอยากทำอะไร" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q1Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="1|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="1|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="1|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="1|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q1Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q2 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.2 ไม่สบายใจ ซึมเศร้า ท้อแท้" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q2Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="2|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="2|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="2|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="2|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q2Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q3 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.3 หลับยากหรือหลับๆตื่นๆหรือหลับมากไป" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q3Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="3|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="3|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="3|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="3|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q3Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q4 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.4 เหนื่อยง่ายหรือไม่ค่อยมีแรง" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q4Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="4|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="4|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="4|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="4|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q4Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q5 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.5 เบื่ออาหารหรือกินมากเกินไป" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q5Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="5|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="5|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="5|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="5|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q5Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q6 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.6 รู้สึกไม่ดีกับตัวเอง คิดว่าตัวเองล้มเหลวหรือครอบครัวผิดหวัง" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q6Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="6|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="6|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="6|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="6|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q6Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q7 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.7 สมาธิไม่ดี เวลาทำอะไร เช่น ดูโทรทัศน์ ฟังวิทยุ หรือทำงานที่ต้องใช้ความตั้งใจ" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q7Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="7|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="7|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="7|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="7|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q7Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q8 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.8 พูดซ้ำ ทำอะไรช้าลง จนคนอื่นสังเกตเห็นได้ หรือกระสับกระส่ายไม่สามารถอยู่นิ่งได้เหมือนที่เคยเป็น" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q8Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="8|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="8|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="8|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="8|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q8Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Q9 -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="1.9 คิดทำร้ายตนเอง หรือคิดว่าถ้าตายไปคงจะดี" Style="{StaticResource QTitle}"/>
+                        <Grid x:Name="Q9Grid" ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                            <Button Text="ไม่มีเลย" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="9|0"/>
+                            <Button Grid.Column="1" Text="เป็นบางวัน&#10;(1-7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="9|1"/>
+                            <Button Grid.Column="2" Text="เป็นบ่อย&#10;(&gt;7 วัน)" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="9|2"/>
+                            <Button Grid.Column="3" Text="เป็นทุกวัน" Style="{StaticResource OptionBtn}" Clicked="Q_Clicked" CommandParameter="9|3"/>
+                        </Grid>
+                        <Label Text="{Binding Q9Text}" FontSize="12" TextColor="{StaticResource TextMuted}"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="NineQError"
+                           Text=""
+                           TextColor="#DC2626"
+                           FontSize="12"
+                           IsVisible="False" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="ถัดไป »"
+                    HeightRequest="48"
+                    CornerRadius="18"
+                    BackgroundColor="#EF476F"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    Clicked="Next_Clicked" />
+
+            <Button Text="« ย้อนกลับ"
+                    HeightRequest="44"
+                    CornerRadius="18"
+                    BackgroundColor="White"
+                    BorderColor="#E5E7EB"
+                    BorderWidth="1"
+                    TextColor="#111827"
+                    Clicked="Back_Clicked" />
+
+            <BoxView HeightRequest="16" Opacity="0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
